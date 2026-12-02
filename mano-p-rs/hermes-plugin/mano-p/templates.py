@@ -2,7 +2,7 @@
 
 Templates capture the phrasing that actually worked on this machine (the
 difference between 2/3 passes and 3/3 passes on the WeChat flow was wording).
-The library lives in ~/Documents/Coding/mano-P/templates/index.json and is the
+The library lives in <project>/templates/index.json and is the
 single source of truth — the Claude Code skill only points at it.
 """
 
@@ -12,7 +12,12 @@ import json
 import os
 import re
 
-TEMPLATE_DIR = os.path.expanduser("~/Documents/Coding/mano-P/templates")
+try:  # package import (Hermes loader) — falls back to a plain import elsewhere
+    from .runtime import _project_root
+except ImportError:  # pragma: no cover
+    from runtime import _project_root
+
+TEMPLATE_DIR = os.path.join(_project_root(), "templates")
 INDEX_PATH = os.path.join(TEMPLATE_DIR, "index.json")
 VERIFIED_LOG = os.path.join(TEMPLATE_DIR, "_verified.jsonl")
 

@@ -17,6 +17,9 @@ description: >
 
 # mano-cua:任务级桌面 GUI 自动化(本地 VLA)
 
+> 路径约定:`<PROJECT>` 指 Mano-P 项目根目录(脚本会自动定位,插件侧可用
+> `MANO_PROJECT_ROOT` 覆盖)。完整说明见仓库根目录 README。
+
 ## 何时用本技能(vs 其他工具)
 
 | 场景 | 用 |
@@ -55,7 +58,7 @@ mano-cua check
 
 ## 任务描述写法(决定成功率的关键)
 
-**首选:调用 `action="list_templates"` 取模板库**,再用 `action="run"` + `template=<id>` + `values={...}` 执行。模板库在 `~/Documents/Coding/mano-P/templates/index.json`,是唯一事实源,每条都带"已实证通过"的措辞与已知坑位。**共 15 条**:
+**首选:调用 `action="list_templates"` 取模板库**,再用 `action="run"` + `template=<id>` + `values={...}` 执行。模板库在 `<PROJECT>/templates/index.json`,是唯一事实源,每条都带"已实证通过"的措辞与已知坑位。**共 15 条**:
 
 | 分类 | 模板 id |
 |---|---|
@@ -124,10 +127,10 @@ mano-cua check
 
 ## 环境(本机已部署)
 
-- 模型:`~Documents/Coding/mano-P/Model/Mano-CUA-4B-Thinking-1.1-MLX-8bit`(4B,MLX 8bit,M1 Ultra 实测冷启动约 32s,之后每步 2-6s);**这是本机唯一在用的权重**——A/B 落选的 UI-Venus-1.5-8B-4bit(0/8 通过率)已于 2026-11-30 删除,详见项目 README §11
-- SDK venv:`~/Documents/Coding/mano-P/venv`;CLI:brew 装的 `mano-cua` 1.1.4;路径注册在 `~/.mano/config.json`
-- OCR:`tesseract`(brew)+ 中文语言包 `~/Documents/Coding/mano-P/tessdata/`
-- **常驻守护进程**(可选但强烈推荐):`~/Documents/Coding/mano-P/daemon/daemonctl.sh start` — 让模型常驻内存,每个任务**省约 12s**(实测 daemon 5.0s vs 每次重载 16.6s);守护进程不在时自动回退到 CLI,功能不受影响
+- 模型:`<PROJECT>/Model/Mano-CUA-4B-Thinking-1.1-MLX-8bit`(4B,MLX 8bit,M1 Ultra 实测冷启动约 32s,之后每步 2-6s);**这是本机唯一在用的权重**——A/B 落选的 UI-Venus-1.5-8B-4bit(0/8 通过率)已于 2026-11-30 删除,详见项目 README §11
+- SDK venv:`<PROJECT>/venv`;CLI:brew 装的 `mano-cua` 1.1.4;路径注册在 `~/.mano/config.json`
+- OCR:`tesseract`(brew)+ 中文语言包 `<PROJECT>/tessdata/`
+- **常驻守护进程**(可选但强烈推荐):`<PROJECT>/daemon/daemonctl.sh start` — 让模型常驻内存,每个任务**省约 12s**(实测 daemon 5.0s vs 每次重载 16.6s);守护进程不在时自动回退到 CLI,功能不受影响
 - ⚠️ 守护进程若报 `CoreGraphics.CGWindowListCreateImage() failed`,是**启动它的终端没有屏幕录制授权**——在有授权的终端里 `daemonctl.sh restart` 即可(守护进程继承启动它的 App 的 TCC 身份)
 - **云端默认关闭**:`cloud=true` 会被插件拒绝,除非运维在 `~/.hermes/config.yaml` 写了 `mano.allow_cloud: true`(云端会把每帧截图上传到 mano.mininglamp.com)。本技能一律本地。
 - **日志保留 14 天**:`logs/<日期>/` 超期自动清理(`mano.log_retention_days` 可调),归档截图一并删

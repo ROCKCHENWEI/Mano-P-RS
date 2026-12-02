@@ -21,6 +21,9 @@ DAEMON_SOCKET = os.path.expanduser("~/.mano/daemon.sock")
 # Cross-process single-task lock: the in-process lock cannot stop two agents
 # (Claude Code + Hermes) from driving the mouse at the same time.
 TASK_LOCK_PATH = os.path.expanduser("~/.mano/task.lock")
+# Fallback location of the project directory, used only when neither the env
+# var nor the CLI's registered model path points at one.
+DEFAULT_PROJECT_ROOT = os.path.expanduser("~/Documents/Coding/mano-P")
 
 
 # -- config ------------------------------------------------------------------
@@ -72,6 +75,31 @@ def _mano_cli_config() -> dict:
             return json.load(f)
     except Exception:
         return {}
+
+
+def _project_root() -> str:
+    """Locate the project directory that holds templates/, tools/, logs/, Model/.
+
+    The plugin lives outside the project (it is copied into
+    ``~/.hermes/plugins/mano-p/``), so it cannot derive the path from its own
+    location. Resolution order:
+
+    1. ``$MANO_PROJECT_ROOT`` — explicit override;
+    2. the parent of the CLI's registered model path (``<root>/Model/<name>``);
+    3. the legacy hard-coded location.
+    """
+    override = os.environ.get("MANO_PROJECT_ROOT")
+    if override:
+        return os.path.expanduser(override)
+    model_path = str(_mano_cli_config().get("default-model-path") or "").rstrip("/")
+    if model_path:
+        parent = os.path.dirname(model_path)
+        # The registered path is normally <root>/Model/<name>; a bare <root>
+        # is accepted too, so only step out of a directory literally named Model.
+        root = os.path.dirname(parent) if os.path.basename(parent) == "Model" else parent
+        if root and os.path.isdir(root):
+            return root
+    return DEFAULT_PROJECT_ROOT
 
 
 # -- subprocess --------------------------------------------------------------
@@ -223,7 +251,7 @@ def _check_obstruction(app_name: str) -> dict:
     empty = {"refuse": None, "warn": None}
     cfg = _mano_cli_config()
     python_path = str(cfg.get("python-path") or "")
-    helper = os.path.expanduser("~/Documents/Coding/mano-P/tools/window_check.py")
+    helper = os.path.join(_project_root(), "tools", "window_check.py")
     if not python_path or not os.path.isfile(helper):
         return empty
     code, out, timed_out = _run_cmd([python_path, helper, app_name], 30)
@@ -348,7 +376,7 @@ def _focus_helper() -> "str | None":
     python_path = str(_mano_cli_config().get("python-path") or "")
     if python_path and os.path.isfile(python_path):
         return python_path
-    default = os.path.expanduser("~/Documents/Coding/mano-P/venv/bin/python3")
+    default = os.path.join(_project_root(), "venv", "bin", "python3")
     return default if os.path.isfile(default) else None
 
 
@@ -360,7 +388,7 @@ def _is_frontmost(app_name: str) -> bool:
     make every app-scoped task look like "cannot bring the app forward".
     """
     python_path = _focus_helper()
-    helper = os.path.expanduser("~/Documents/Coding/mano-P/tools/focus.py")
+    helper = os.path.join(_project_root(), "tools", "focus.py")
     if python_path and os.path.isfile(helper):
         code, out, _ = _run_cmd([python_path, helper, "frontmost", app_name], 20)
         if code == 0:
@@ -390,7 +418,7 @@ def _activate_app(app_name: str) -> bool:
     window — so the check and a second attempt matter.
     """
     python_path = _focus_helper()
-    helper = os.path.expanduser("~/Documents/Coding/mano-P/tools/focus.py")
+    helper = os.path.join(_project_root(), "tools", "focus.py")
     for _attempt in range(2):
         activated = False
         if python_path and os.path.isfile(helper):

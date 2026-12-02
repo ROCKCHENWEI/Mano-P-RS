@@ -16,9 +16,9 @@ import re
 from difflib import SequenceMatcher
 
 try:  # package import (Hermes loader) — falls back to a plain import elsewhere
-    from .runtime import _run_cmd
+    from .runtime import _project_root, _run_cmd
 except ImportError:  # pragma: no cover
-    from runtime import _run_cmd
+    from runtime import _project_root, _run_cmd
 
 OCR_TIMEOUT_SECONDS = 120
 #: One wrong character in a 5-char CJK phrase scores 0.8; 0.75 tolerates it
@@ -26,7 +26,7 @@ OCR_TIMEOUT_SECONDS = 120
 FUZZY_RATIO = 0.75
 #: Below this length, fuzzy matching is too permissive to be safe.
 FUZZY_MIN_LEN = 4
-TESSDATA_DIR = os.path.expanduser("~/Documents/Coding/mano-P/tessdata")
+TESSDATA_DIR = os.path.join(_project_root(), "tessdata")
 # OCR confusions that must not fail a match (0/o, 1/l, 5/s, 8/b, ...).
 _OCR_LOOKALIKE = str.maketrans({"o": "0", "l": "1", "i": "1", "s": "5", "b": "8", "z": "2", "g": "9"})
 
@@ -48,7 +48,7 @@ def _venv_python() -> str:
             return configured
     except Exception:
         pass
-    default = os.path.expanduser("~/Documents/Coding/mano-P/venv/bin/python3")
+    default = os.path.join(_project_root(), "venv", "bin", "python3")
     return default if os.path.isfile(default) else ""
 
 
@@ -59,7 +59,7 @@ def _ocr_text(image_path: str) -> "str | None":
     dark-mode windows render light text on a dark background, which tesseract
     misses unless the image is inverted.
     """
-    helper = os.path.expanduser("~/Documents/Coding/mano-P/tools/ocr.py")
+    helper = os.path.join(_project_root(), "tools", "ocr.py")
     python_path = _venv_python()
     if python_path and os.path.isfile(helper):
         code, out, timed_out = _run_cmd([python_path, helper, image_path], OCR_TIMEOUT_SECONDS)

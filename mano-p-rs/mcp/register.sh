@@ -4,7 +4,8 @@
 set -euo pipefail
 
 SERVER_NAME="${SERVER_NAME:-mano-p}"
-SERVER_PATH="${SERVER_PATH:-$HOME/Documents/Coding/mano-P/mcp/mano_mcp_server.py}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SERVER_PATH="${SERVER_PATH:-$(dirname "$HERE")/mcp/mano_mcp_server.py}"
 SCOPE="${SCOPE:-user}"
 
 if [ ! -f "$SERVER_PATH" ]; then

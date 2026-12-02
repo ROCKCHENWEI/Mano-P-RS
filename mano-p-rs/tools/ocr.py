@@ -16,7 +16,8 @@ import subprocess
 import sys
 import tempfile
 
-TESSDATA_DIR = os.path.expanduser("~/Documents/Coding/mano-P/tessdata")
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TESSDATA_DIR = os.path.join(PROJECT, "tessdata")
 PSM_MODES = ("6", "11")
 
 

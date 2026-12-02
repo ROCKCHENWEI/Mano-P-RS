@@ -51,8 +51,8 @@ MAX_STEPS_CEILING = 100
 # Where this deployment keeps its venv + model (moved 2026-10-19). status
 # reports drift when the CLI config points elsewhere — e.g. after running
 # ``mano-cua install-sdk``, which recreates ~/.mano/venv and rewrites python-path.
-EXPECTED_VENV_PREFIX = os.path.expanduser("~/Documents/Coding/mano-P/venv")
-EXPECTED_MODEL_PREFIX = os.path.expanduser("~/Documents/Coding/mano-P/Model")
+EXPECTED_VENV_PREFIX = os.path.join(runtime._project_root(), "venv")
+EXPECTED_MODEL_PREFIX = os.path.join(runtime._project_root(), "Model")
 
 _RUN_LOCK = threading.Lock()
 
@@ -299,9 +299,9 @@ def _status() -> str:
             "available": bool(daemon_ok and daemon_info.get("ok")),
             "model_loaded": daemon_info.get("model_loaded"),
             "busy": daemon_info.get("busy"),
-            "hint": "start it with: ~/Documents/Coding/mano-P/daemon/daemonctl.sh start",
+            "hint": "start it with: %s/daemon/daemonctl.sh start" % runtime._project_root(),
         } if daemon_ok else {"available": False,
-                             "hint": "start it with: ~/Documents/Coding/mano-P/daemon/daemonctl.sh start"},
+                             "hint": "start it with: %s/daemon/daemonctl.sh start" % runtime._project_root()},
         "output": tail, "output_truncated": truncated,
     })
 

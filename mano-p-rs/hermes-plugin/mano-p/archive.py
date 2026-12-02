@@ -9,11 +9,11 @@ import shutil
 import time
 
 try:  # package import (Hermes loader) — falls back to a plain import elsewhere
-    from .runtime import _cfg_int
+    from .runtime import _cfg_int, _project_root
 except ImportError:  # pragma: no cover
-    from runtime import _cfg_int
+    from runtime import _cfg_int, _project_root
 
-LOG_ROOT = os.path.expanduser("~/Documents/Coding/mano-P/logs")
+LOG_ROOT = os.path.join(_project_root(), "logs")
 DEFAULT_LOG_RETENTION_DAYS = 14
 
 

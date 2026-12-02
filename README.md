@@ -12,7 +12,9 @@
   <a href="README_CN.md">中文说明 · Chinese README</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/task-flow.md">Task flow</a> ·
-  <a href="docs/verification.md">Measurements</a>
+  <a href="docs/verification.md">Measurements</a> ·
+  <a href="mano-p-rs/README.md">Stack guide</a> ·
+  <a href="mano-p-rs/README.zh-CN.md">栈技术文档</a>
 </p>
 
 <p align="center">
@@ -249,6 +251,8 @@ Mano-P-RS/
 │   └── upstream/                the original upstream README, preserved
 ├── pics/                        logo + real demo screenshots
 └── mano-p-rs/                   the stack itself
+    ├── README.md                stack guide (English)
+    ├── README.zh-CN.md          full technical documentation (中文)
     ├── agentbridge/             action-space registry + parsers (14/14 tests)
     ├── bench/                   benchmark harness, compare tool, guardrail tests
     ├── claude-skill/            Claude Code skill

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mano-P local deployment health check.
 
-Usage: python3 ~/Documents/Coding/mano-P/doctor.py [-v]
+Usage: python3 <project>/doctor.py [-v]
 
 Exit code: 0 = all critical checks pass, 1 = at least one critical check failed.
 """
@@ -15,12 +15,23 @@ import subprocess
 import sys
 
 HOME = os.path.expanduser("~")
-PROJECT = os.path.join(HOME, "Documents/Coding/mano-P")
+# The project locates itself: this file's directory IS the project root, so the
+# checkout can live anywhere.
+PROJECT = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(PROJECT, "Model")
 VENV_DIR = os.path.join(PROJECT, "venv")
 TESSDATA_DIR = os.path.join(PROJECT, "tessdata")
 MANO_CONFIG = os.path.join(HOME, ".mano/config.json")
-HERMES_PLUGIN = os.path.join(HOME, "Documents/Coding/hermes/plugins/mano-p")
+def _hermes_plugin_dir() -> str:
+    """Where the Hermes plugin lives (standard install first, dev checkout second)."""
+    for candidate in (os.path.join(HOME, ".hermes/plugins/mano-p"),
+                      os.path.join(HOME, "Documents/Coding/hermes/plugins/mano-p")):
+        if os.path.isdir(candidate):
+            return candidate
+    return os.path.join(HOME, ".hermes/plugins/mano-p")
+
+
+HERMES_PLUGIN = _hermes_plugin_dir()
 CLAUDE_SKILL = os.path.join(HOME, ".claude/skills/mano-cua/SKILL.md")
 LOG_DIR = os.path.join(PROJECT, "logs")
 
@@ -169,7 +180,7 @@ def check_daemon() -> None:
     socket_path = os.path.join(HOME, ".mano/daemon.sock")
     if not os.path.exists(socket_path):
         record("INFO", "resident daemon", "not running (optional) — start with "
-                                       "~/Documents/Coding/mano-P/daemon/daemonctl.sh start")
+                                          + os.path.join(PROJECT, "daemon", "daemonctl.sh"))
         return
     try:
         import socket
