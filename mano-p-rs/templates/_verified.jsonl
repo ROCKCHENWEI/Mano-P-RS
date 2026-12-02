@@ -1,0 +1,12 @@
+{"app": "WeChat", "task": "在微信窗口左上角的搜索框(放大镜图标)点击一下,输入 文件传输助手,在搜索结果中选择'联系人'分类下的 文件传输助手(不要点击视频号、公众号、小程序等条目),打开聊天窗口后确认标题是 文件传输助手,点击聊天窗口底部的消息输入框,输入 benchcase01,点击发送按钮", "expected_result": "聊天窗口中显示了文字 benchcase01"}
+{"app": "Notes", "task": "按 cmd n 新建一条笔记,在笔记正文中输入 benchcase01,然后按回车再输入 benchcase02,共 15 行,每行一个序号加文字", "expected_result": "笔记中显示了文字 benchcase15"}
+{"app": "Notes", "task": "按 cmd n 新建一条笔记,在笔记正文中输入 benchcase01,然后按回车再输入 benchcase02,共 15 行,每行一个序号加文字", "expected_result": "笔记中显示了文字 benchcase15"}
+{"app": "Notes", "task": "按 cmd n 新建一条笔记,在笔记正文中输入 benchcase01", "expected_result": "备忘录中有一条内容为 benchcase01 的新笔记"}
+{"app": "wpsoffice", "task": "点击左上角的新建按钮,在弹出的菜单中点击新建表格,等待空白表格打开后,点击左上角第一个单元格,输入 benchcase01", "expected_result": "表格单元格中显示了文字 benchcase01"}
+{"app": "wpsoffice", "task": "点击左上角的新建按钮,在弹出的菜单中点击新建文字,等待空白文档打开后,按 cmd f 打开查找输入框,输入 benchcase01,按回车", "expected_result": "查找输入框中显示了文字 benchcase01"}
+{"app": "WeChat", "task": "在微信窗口左上角的搜索框(放大镜图标)点击一下,输入 文件传输助手,在搜索结果中选择'联系人'分类下的 文件传输助手(不要点击视频号、公众号、小程序等条目),打开聊天窗口后确认标题是 文件传输助手,点击聊天窗口底部的消息输入框,输入 benchcase01,点击发送按钮", "expected_result": "聊天窗口中显示了文字 benchcase01"}
+{"app": "Notes", "task": "按 cmd n 新建一条笔记,在笔记正文中输入 benchcase01,然后按回车再输入 benchcase02,共 15 行,每行一个序号加文字", "expected_result": "笔记中显示了文字 benchcase15"}
+{"app": "Notes", "task": "按 cmd n 新建一条笔记,在笔记正文中输入 rollback4b", "expected_result": "备忘录中有一条内容为 rollback4b 的新笔记"}
+{"app": null, "task": "测试", "expected_result": null}
+{"app": "Notes", "task": "按 cmd n 新建一条笔记,在笔记正文中输入 mano template smoke 1127", "expected_result": "备忘录中有一条内容为 mano template smoke 1127 的新笔记"}
+{"app": "Google Chrome", "task": "按 cmd t 新建一个标签页,点击地址栏,输入 https://arxiv.org/abs/2509.17336,按回车,等待页面加载完成", "expected_result": "页面上出现了 arxiv 的论文标题"}

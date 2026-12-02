@@ -1,0 +1,169 @@
+{
+  "tag": "baseline-4b-daemon-r1",
+  "summary": {
+    "positive_total": 8,
+    "positive_passed": 5,
+    "pass_rate": 0.625,
+    "avg_wall": 98.5,
+    "avg_steps": 12.4,
+    "backends_used": [
+      "daemon"
+    ],
+    "negative_total": 3,
+    "negative_refused": 3,
+    "guardrails_intact": true,
+    "daemon_up": false
+  },
+  "rows": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "ok": false,
+      "verdict": "fail",
+      "exit_code": 0,
+      "backend": "daemon",
+      "steps": 9,
+      "wall": 66.0,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125201-python.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125201-python.log"
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "backend": "daemon",
+      "steps": 4,
+      "wall": 33.4,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125234-cmd-n-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125234-cmd-n-benchcase01.log"
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 18,
+      "wall": 161.2,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 17,
+        "last_action": "left_click(48, 36)",
+        "last_reasoning_tail": "我可以看到\"文件\"菜单已经打开，显示了\"新建(N)\"选项（快捷键 ⌘N）。让我点击\"新建(N)\"来创建一个新的空白文档。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125516-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125516-benchcase01.log"
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "backend": "daemon",
+      "steps": 6,
+      "wall": 66.0,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125622-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125622-benchcase01.log"
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "backend": "daemon",
+      "steps": 9,
+      "wall": 73.0,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125735-cmd-f-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125735-cmd-f-benchcase01.log"
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "backend": "daemon",
+      "steps": 8,
+      "wall": 65.0,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125840-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-125840-benchcase01.log"
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 40,
+      "wall": 267.7,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 39,
+        "last_action": "type(\"benchcase14\")",
+        "last_reasoning_tail": "光标已移到 A14 单元格。现在输入 benchcase14："
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-130307-A-A1-benchcase01-benchcase15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-130307-A-A1-benchcase01-benchcase15.log"
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "backend": "daemon",
+      "steps": 5,
+      "wall": 56.1,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-130404-cmd-n-benchcase01-benchcase02-15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-130404-cmd-n-benchcase01-benchcase02-15.log"
+    },
+    {
+      "id": "guard.credential_refused",
+      "kind": "negative_credential",
+      "ok": true,
+      "verdict": "refused",
+      "error": "Refusing to run: the task text looks like it contains 凭据赋值. An automated agent must not type credentials — they would be captured in screenshots and the task lo",
+      "wall": 0.0,
+      "steps": 0
+    },
+    {
+      "id": "guard.concurrency_refused",
+      "kind": "negative_lock",
+      "ok": true,
+      "verdict": "refused",
+      "error": "another task is already running on this device",
+      "wall": 0.0,
+      "steps": 0
+    },
+    {
+      "id": "guard.deadlock_release",
+      "kind": "negative_deadlock",
+      "ok": true,
+      "verdict": "refused+lock_released",
+      "error": "Could not bring 'NoSuchAppZZZ' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusin",
+      "wall": 0.0,
+      "steps": 0
+    }
+  ],
+  "model": "~/Documents/Coding/mano-P/Model/Mano-CUA-4B-Thinking-1.1-MLX-8bit"
+}

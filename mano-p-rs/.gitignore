@@ -1,0 +1,10 @@
+# Local deployment assets — large binaries, never commit these.
+Model/
+venv/
+tessdata/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

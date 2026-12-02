@@ -7,3 +7,19 @@
 .vscode/
 .claude/
 *.log*
+
+# Local deployment assets — large binaries, never commit these.
+Model/
+venv/
+tessdata/
+logs/
+out/
+out.zip
+*.tar.gz
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/

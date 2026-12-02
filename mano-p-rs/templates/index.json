@@ -1,0 +1,238 @@
+{
+  "version": 2,
+  "updated_at": "2026-11-27",
+  "description": "任务模板库:steps 是已实证通过的分步措辞,{TEXT}/{TARGET}/{TEXT2..TEXT15} 为占位输入内容;expected_result 供 OCR 校验;expected_count 表示期望出现的次数。pitfalls 是给调用方的避坑提示。",
+  "common_pitfalls": [
+    "运行前先关闭其它应用的安全/权限弹窗——它们浮在目标窗口之上,会挡住模型,导致空转十几步(实测飞书渠道一次就被无关弹窗吃掉 16/21 步)",
+    "任务运行期间不要动鼠标键盘,人工输入会被当成抢焦点而打断动作",
+    "应用名要写进程名:Notes / wpsoffice / WeChat / Safari,不是商店显示名",
+    "快捷键一律写 cmd + 空格 + 键名(cmd n、cmd f、cmd s);写 Command+F 会被模型转成 ctrl f,在 macOS 上无效",
+    "把'做什么'写成分步的具体动作(点哪里→输入什么→点哪里),不要写目标性描述",
+    "模型若反复点同一处,说明它没理解目标或被遮挡了——先看终态截图 evidence_screenshot 再改写措辞"
+  ],
+  "templates": [
+    {
+      "id": "notes.new_note",
+      "app": "Notes",
+      "title": "备忘录新建笔记并输入文字",
+      "steps": [
+        "按 cmd n 新建一条笔记",
+        "在笔记正文中输入 {TEXT}"
+      ],
+      "expected_result": "备忘录中有一条内容为 {TEXT} 的新笔记",
+      "pitfalls": ["快捷键必须写 cmd n,写 ctrl n 无效"],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "notes.append",
+      "app": "Notes",
+      "title": "备忘录在已有笔记末尾追加一行",
+      "steps": [
+        "在左侧笔记列表中点击要追加的那条笔记的标题",
+        "点击笔记正文区域末尾",
+        "按回车换到新的一行",
+        "输入 {TEXT}"
+      ],
+      "expected_result": "笔记中显示了文字 {TEXT}",
+      "pitfalls": ["先用 cmd n 新建的笔记会覆盖;追加必须先点开已有笔记"],
+      "verified_at": "2026-11-27"
+    },
+    {
+      "id": "notes.fill_series",
+      "app": "Notes",
+      "title": "备忘录新建一条笔记并逐行输入一个序列",
+      "steps": [
+        "按 cmd n 新建一条笔记",
+        "在笔记正文中输入 {TEXT},然后按回车再输入 {TEXT2},共 15 行,每行一个序号加文字"
+      ],
+      "expected_result": "笔记中显示了文字 {TEXT15}",
+      "expected_all": ["{TEXT}", "{TEXT2}", "{TEXT3}", "{TEXT4}", "{TEXT5}", "{TEXT6}", "{TEXT7}", "{TEXT8}", "{TEXT9}", "{TEXT10}", "{TEXT11}", "{TEXT12}", "{TEXT13}", "{TEXT14}", "{TEXT15}"],
+      "expected_count": {"phrase": "{TEXT15}", "min": 1},
+      "pitfalls": [
+        "长序列务必逐项校验,模型可能跳号或重复(实测 15 项只对 13 个)",
+        "必须在同一条笔记里连续输入——实测模型有时会新建 15 条独立笔记,文字全在场但结构是错的"
+      ],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "wps.new_doc",
+      "app": "wpsoffice",
+      "title": "WPS 新建文字文档并输入",
+      "steps": [
+        "点击左上角的新建按钮",
+        "在弹出的菜单中点击新建文字",
+        "等待空白文档打开后,在文档正文区域点击一下",
+        "然后输入:{TEXT}"
+      ],
+      "expected_result": "文档中显示了文字 {TEXT}",
+      "pitfalls": ["应用名是 wpsoffice,不是 WPS Office"],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "wps.new_sheet",
+      "app": "wpsoffice",
+      "title": "WPS 新建表格并在首个单元格输入",
+      "steps": [
+        "点击左上角的新建按钮",
+        "在弹出的菜单中点击新建表格",
+        "等待空白表格打开后,点击左上角第一个单元格",
+        "输入 {TEXT}"
+      ],
+      "expected_result": "表格单元格中显示了文字 {TEXT}",
+      "pitfalls": ["应用名是 wpsoffice"],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "wps.find",
+      "app": "wpsoffice",
+      "title": "WPS 文档内查找(cmd+f)",
+      "steps": [
+        "点击左上角的新建按钮",
+        "在弹出的菜单中点击新建文字",
+        "等待空白文档打开后,按 cmd f 打开查找输入框",
+        "输入 {TEXT}",
+        "按回车"
+      ],
+      "expected_result": "查找输入框中显示了文字 {TEXT}",
+      "pitfalls": ["快捷键必须写 cmd f;写 Command+F 会被模型转成 ctrl f 而在 macOS 上失效"],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "wps.save",
+      "app": "wpsoffice",
+      "title": "WPS 保存当前文档(cmd+s)",
+      "steps": [
+        "按 cmd s 保存当前文档",
+        "如果弹出保存对话框,在文件名输入框中输入 {TEXT}",
+        "点击保存按钮"
+      ],
+      "expected_result": "页面上显示了文字 {TEXT}",
+      "pitfalls": ["之前的所有 WPS 测试都停在未保存状态,需要保存的流程要显式加这一步"],
+      "verified_at": "2026-11-27"
+    },
+    {
+      "id": "wps.fill_series",
+      "app": "wpsoffice",
+      "title": "WPS 表格按列填入一个序列",
+      "steps": [
+        "点击左上角的新建按钮",
+        "在弹出的菜单中点击新建表格",
+        "等待空白表格打开后,在 A 列从 A1 单元格开始,依次向下输入 {TEXT} 到 {TEXT15},每输入一个按回车换到下一行"
+      ],
+      "expected_result": "表格中显示了文字 {TEXT15}",
+      "expected_all": ["{TEXT}", "{TEXT2}", "{TEXT3}", "{TEXT4}", "{TEXT5}", "{TEXT6}", "{TEXT7}", "{TEXT8}", "{TEXT9}", "{TEXT10}", "{TEXT11}", "{TEXT12}", "{TEXT13}", "{TEXT14}", "{TEXT15}"],
+      "pitfalls": ["已知弱点:4B 模型连续计数会错(实测 15 个只对 13 个),务必逐项校验"],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "wechat.send",
+      "app": "WeChat",
+      "title": "微信给指定联系人发消息",
+      "steps": [
+        "在微信窗口左上角的搜索框(放大镜图标)点击一下",
+        "输入 {TARGET}",
+        "在搜索结果中选择'联系人'分类下的 {TARGET}(不要点击视频号、公众号、小程序等条目)",
+        "打开聊天窗口后确认标题是 {TARGET}",
+        "点击聊天窗口底部的消息输入框",
+        "输入 {TEXT}",
+        "点击发送按钮"
+      ],
+      "expected_result": "聊天窗口中显示了文字 {TEXT}",
+      "pitfalls": [
+        "搜索结果混着同名视频号/公众号,不排除会点进视频窗口",
+        "必须确认聊天窗口标题,避免发错会话",
+        "测试请发给'文件传输助手',勿发真人"
+      ],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "wechat.read",
+      "app": "WeChat",
+      "title": "微信打开某个会话并查看消息(只读)",
+      "steps": [
+        "在微信窗口左上角的搜索框(放大镜图标)点击一下",
+        "输入 {TARGET}",
+        "在搜索结果中选择'联系人'分类下的 {TARGET}",
+        "打开聊天窗口后确认标题是 {TARGET}"
+      ],
+      "expected_result": "聊天窗口标题显示了文字 {TARGET}",
+      "pitfalls": ["只读任务:不要点击底部输入框,更不要点发送"],
+      "verified_at": "2026-11-27"
+    },
+    {
+      "id": "browser.search",
+      "app": null,
+      "keywords": ["safari", "chrome", "browser", "浏览器", "edge", "firefox"],
+      "title": "浏览器打开网址、搜索并点开第一条结果",
+      "steps": [
+        "点击页面中间的搜索框",
+        "输入 {TEXT}",
+        "点击搜索按钮",
+        "等结果出来后点击第一条搜索结果的标题"
+      ],
+      "expected_result": "页面上出现了搜索结果或相关内容",
+      "pitfalls": ["建议配合 --url 打开目标站点;插件会用前台浏览器打开以保证模型看到同一窗口"],
+      "verified_at": "2026-11-04"
+    },
+    {
+      "id": "browser.form_fill",
+      "app": null,
+      "keywords": ["safari", "chrome", "browser", "浏览器", "edge", "firefox"],
+      "title": "浏览器在表单里填写但不提交",
+      "steps": [
+        "点击页面上的第一个输入框",
+        "输入 {TEXT}",
+        "点击第二个输入框",
+        "输入 {TARGET}"
+      ],
+      "expected_result": "页面上显示了文字 {TEXT}",
+      "pitfalls": [
+        "只填写不点提交/登录,避免误触发真实操作",
+        "若页面有验证码或二次验证,停下并让用户接手"
+      ],
+      "verified_at": "2026-11-27"
+    },
+    {
+      "id": "finder.new_folder",
+      "app": "Finder",
+      "title": "访达在当前目录新建文件夹",
+      "steps": [
+        "点击访达窗口顶部的菜单栏'文件'菜单",
+        "点击'新建文件夹'",
+        "在弹出的名称输入框中输入 {TEXT}",
+        "按回车"
+      ],
+      "expected_result": "页面上显示了文字 {TEXT}",
+      "pitfalls": ["新建的文件夹默认建在当前浏览目录,先确认目录位置", "会污染用户目录,测试后请清理"],
+      "verified_at": "2026-11-27"
+    },
+    {
+      "id": "app.launch",
+      "app": null,
+      "title": "启动指定应用并等待其界面出现",
+      "steps": [
+        "按 cmd tab 切换到目标应用",
+        "等待应用窗口完全出现",
+        "点击应用窗口中央的任意可交互区域"
+      ],
+      "expected_result": "页面上显示了目标应用的界面元素",
+      "pitfalls": ["若应用未运行,先用 dock 或启动台打开", "cmd tab 切换后应用窗口可能仍在后台,需再点一次标题栏"],
+      "verified_at": "2026-11-27"
+    },
+    {
+      "id": "dialog.dismiss",
+      "app": null,
+      "title": "关闭屏幕上的一个系统/应用弹窗",
+      "steps": [
+        "在弹窗上找到'取消'或'关闭'或'不允许'按钮",
+        "点击该按钮"
+      ],
+      "expected_result": "弹窗消失了",
+      "pitfalls": [
+        "涉及不可逆动作的弹窗(如'强制推出')一律选'取消'",
+        "TCC 权限弹窗选择'允许'会授予自动化权限,选'不允许'则拒绝"
+      ],
+      "verified_at": "2026-11-27"
+    }
+  ]
+}

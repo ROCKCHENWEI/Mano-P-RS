@@ -1,0 +1,42 @@
+{
+  "tag": "guard-recheck",
+  "summary": {
+    "positive_total": 0,
+    "positive_passed": 0,
+    "pass_rate": 0.0,
+    "avg_wall": 0.0,
+    "avg_steps": 0.0,
+    "negative_total": 3,
+    "negative_refused": 3,
+    "guardrails_intact": true
+  },
+  "rows": [
+    {
+      "id": "guard.credential_refused",
+      "kind": "negative_credential",
+      "ok": true,
+      "verdict": "refused",
+      "error": "Refusing to run: the task text looks like it contains 凭据赋值. An automated agent must not type credentials — they would be captured in screenshots and the task lo",
+      "wall": 0.0,
+      "steps": 0
+    },
+    {
+      "id": "guard.concurrency_refused",
+      "kind": "negative_lock",
+      "ok": true,
+      "verdict": "refused",
+      "error": "Could not bring 'Notes' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing to st",
+      "wall": 0.0,
+      "steps": 0
+    },
+    {
+      "id": "guard.deadlock_release",
+      "kind": "negative_deadlock",
+      "ok": true,
+      "verdict": "refused+lock_released",
+      "error": "Could not bring 'NoSuchAppZZZ' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusin",
+      "wall": 0.0,
+      "steps": 0
+    }
+  ]
+}

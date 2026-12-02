@@ -1,0 +1,139 @@
+{
+  "tag": "baseline-4b-r2",
+  "summary": {
+    "positive_total": 8,
+    "positive_passed": 2,
+    "pass_rate": 0.25,
+    "avg_wall": 117.3,
+    "avg_steps": 15.8,
+    "negative_total": 0,
+    "negative_refused": 0,
+    "guardrails_intact": null
+  },
+  "rows": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "ok": false,
+      "verdict": "fail",
+      "exit_code": 0,
+      "steps": 5,
+      "wall": 44.3,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-013934-python.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-013934-python.log"
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 15,
+      "wall": 96.9,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 14,
+        "last_action": "type(\"笔记\")",
+        "last_reasoning_tail": "出现了一个搜索对话框。我看到“笔记”出现了两次。让我输入“笔记”来搜索并打开 Notes 应用。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014111-cmd-n-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014111-cmd-n-benchcase01.log"
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 14,
+      "wall": 116.4,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": false,
+        "last_step": 13,
+        "last_action": "FAIL",
+        "last_reasoning_tail": "看起来我点击了错误的区域，打开了一个应用列表搜索。我需要关闭这个视图并正确点击\"新建\"按钮。让我按下 Escape 并正确点击。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014307-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014307-benchcase01.log"
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 20,
+      "wall": 163.8,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 19,
+        "last_action": "key(\"esc\")",
+        "last_reasoning_tail": "我看到左侧菜单中\"新建\"按钮后面展开了一些选项，但\"新建表格\"不在当前可见范围内。我注意到当前下拉菜单显示的选项包含：Activity Monitor, Allocations & Leaks, Activity, Time Machine, System Trust, Time Profile App Finder Movie, Toggle Instruments Recording, 配置文件设置...等。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014551-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014551-benchcase01.log"
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "ok": false,
+      "verdict": "fail",
+      "exit_code": 0,
+      "steps": 11,
+      "wall": 85.0,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014716-cmd-f-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014716-cmd-f-benchcase01.log"
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "steps": 16,
+      "wall": 120.8,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014917-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-014917-benchcase01.log"
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 40,
+      "wall": 262.3,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 39,
+        "last_action": "type(\"benchcase09\")",
+        "last_reasoning_tail": "使我可以看到A9单元格被选中（左上角有一个小蓝色方块在A9位置）。现在我输入benchcase09："
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-015339-A-A1-benchcase01-benchcase15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-015339-A-A1-benchcase01-benchcase15.log"
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "steps": 5,
+      "wall": 48.9,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-015428-cmd-n-benchcase01-benchcase02-15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-015428-cmd-n-benchcase01-benchcase02-15.log"
+    }
+  ]
+}

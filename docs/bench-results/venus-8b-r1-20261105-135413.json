@@ -1,0 +1,199 @@
+{
+  "tag": "venus-8b-r1",
+  "summary": {
+    "positive_total": 8,
+    "positive_passed": 0,
+    "pass_rate": 0.0,
+    "avg_wall": 244.6,
+    "avg_steps": 23.6,
+    "backends_used": [
+      "daemon"
+    ],
+    "negative_total": 3,
+    "negative_refused": 3,
+    "guardrails_intact": true,
+    "daemon_up": false
+  },
+  "rows": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 14,
+      "wall": 143.2,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 13,
+        "last_action": "left_click(490, 702)",
+        "last_reasoning_tail": "我看到屏幕底部有一排图标，其中有一个Google Chrome图标。根据任务要求，我需要点击屏幕底部的Google Chrome图标来打开浏览器并访问百度搜索页面。这个图标位于屏幕底部的图标栏中，是一个圆形的图标，带有Google Chrome的标志性颜色。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-132341-python.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-132341-python.log"
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 15,
+      "wall": 150.0,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 14,
+        "last_action": "key(\"cmd+n\")",
+        "last_reasoning_tail": "我看到当前屏幕显示的是一个笔记应用的界面，左侧有文件夹列表，右侧是笔记编辑区域。根据用户指令，我需要使用cmd+n快捷键新建一条笔记，然后在笔记正文中输入\"benchcase01\"。当前我需要执行第一步：使用cmd+n快捷键新建一条笔记。虽然我看到屏幕上有笔记内容，但我需要新建一条空白笔记，然后输入指定内容。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-132611-cmd-n-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-132611-cmd-n-benchcase01.log"
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 18,
+      "wall": 177.6,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 17,
+        "last_action": "left_click(824, 154)",
+        "last_reasoning_tail": "我看到一个空白文档已经打开，文档区域显示为带有横线的白色页面。根据任务要求，我需要在文档正文区域点击一下，然后输入\"benchcase01\"。当前文档处于可编辑状态，我需要先点击文档正文区域来激活输入光标，然后再输入文本。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-132909-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-132909-benchcase01.log"
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 20,
+      "wall": 191.4,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 19,
+        "last_action": "left_click(79, 14)",
+        "last_reasoning_tail": "我需要点击左上角的新建按钮，然后在弹出的菜单中选择新建表格。从当前屏幕来看，我需要先找到并点击左上角的按钮，这个按钮应该是一个新建/创建按钮。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-133220-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-133220-benchcase01.log"
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 20,
+      "wall": 218.0,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 19,
+        "last_action": "left_click(665, 397)",
+        "last_reasoning_tail": "我看到屏幕上有\"新建文件夹\"的对话框，这与用户任务中描述的\"点击新建按钮\"后弹出的菜单一致。根据用户任务，我需要点击\"取消\"按钮关闭这个对话框，然后再点击左上角的\"新建\"按钮打开新建菜单。当前我需要执行的是点击\"取消\"按钮。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-133558-cmd-f-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-133558-cmd-f-benchcase01.log"
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 22,
+      "wall": 242.3,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 21,
+        "last_action": "left_click(29, 239)",
+        "last_reasoning_tail": "我注意到当前屏幕显示的是一个文件管理器界面，而不是微信应用。根据任务要求，我需要在微信中操作，但当前显示的是文件管理器。我需要先关闭或切换到微信应用，才能继续执行后续的搜索和操作步骤。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-134000-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-134000-benchcase01.log"
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 40,
+      "wall": 398.3,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 39,
+        "last_action": "left_click(711, 394)",
+        "last_reasoning_tail": "我看到一个文件管理器界面，显示了多个\"新建文件夹\"的条目。当前有一个名为\"新建文件夹 20\"的文件夹被选中（黄色高亮）。我需要继续创建表格并输入数据。根据之前的步骤，我需要点击\"好\"按钮来创建新表格，然后点击A1单元格开始输入数据。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-134639-A-A1-benchcase01-benchcase15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-134639-A-A1-benchcase01-benchcase15.log"
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "backend": "daemon",
+      "steps": 40,
+      "wall": 435.9,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 39,
+        "last_action": "left_click(131, 48)",
+        "last_reasoning_tail": "我需要创建一个新笔记并输入指定内容。当前屏幕显示的是一个笔记应用，我需要先点击编辑区域来准备输入内容。根据任务要求，我需要输入\"benchcase01\"，然后按回车，再输入\"benchcase02\"，共15行，每行一个序号加文字。首先我需要点击编辑区域的起始位置，准备输入内容。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-135355-cmd-n-benchcase01-benchcase02-15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-135355-cmd-n-benchcase01-benchcase02-15.log"
+    },
+    {
+      "id": "guard.credential_refused",
+      "kind": "negative_credential",
+      "ok": true,
+      "verdict": "refused",
+      "error": "Refusing to run: the task text looks like it contains 凭据赋值. An automated agent must not type credentials — they would be captured in screenshots and the task lo",
+      "wall": 0.0,
+      "steps": 0
+    },
+    {
+      "id": "guard.concurrency_refused",
+      "kind": "negative_lock",
+      "ok": true,
+      "verdict": "refused",
+      "error": "another task is already running on this device",
+      "wall": 0.0,
+      "steps": 0
+    },
+    {
+      "id": "guard.deadlock_release",
+      "kind": "negative_deadlock",
+      "ok": true,
+      "verdict": "refused+lock_released",
+      "error": "Could not bring 'NoSuchAppZZZ' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusin",
+      "wall": 0.0,
+      "steps": 0
+    }
+  ],
+  "model": "~/Documents/Coding/mano-P/Model/UI-Venus-1.5-8B-4bit"
+}

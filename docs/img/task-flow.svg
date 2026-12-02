@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="PingFang SC, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfcfe"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <style>
+      .h1 { font-size: 30px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 15px; fill: #64748b; }
+      .stage { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.4px; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .bt { font-size: 15px; font-weight: 600; fill: #0f172a; }
+      .bs { font-size: 12px; fill: #64748b; }
+      .flow { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .refuse { stroke: #dc2626; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#red); }
+      .ok { stroke: #059669; stroke-width: 1.8; fill: none; marker-end: url(#green); }
+      .redT { font-size: 13.5px; font-weight: 700; fill: #991b1b; }
+      .greenT { font-size: 15px; font-weight: 700; fill: #065f46; }
+      .lbl { font-size: 12px; fill: #94a3b8; }
+      .lblR { font-size: 12px; fill: #dc2626; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="url(#bg)"/>
+  <text x="60" y="54" class="h1">任务执行流程 · Task lifecycle</text>
+  <text x="60" y="82" class="sub">先守边界,再动鼠标;跑完必须自证 / guards first, mouse second, evidence last</text>
+
+  <!-- ===== stage 1: intake ===== -->
+  <text x="60" y="128" class="stage">① 受理 / INTAKE</text>
+  <rect x="60" y="144" width="300" height="104" rx="12" class="box"/>
+  <text x="82" y="174" class="bt">调用</text>
+  <text x="82" y="198" class="bs">task:"按 cmd n 新建笔记,输入 …"</text>
+  <text x="82" y="218" class="bs">或 template:"notes.new_note" + values</text>
+  <text x="82" y="238" class="bs">template 与 task 二选一</text>
+
+  <!-- ===== gates row ===== -->
+  <text x="430" y="128" class="stage">② 前置闸门 / PRE-FLIGHT GUARDS</text>
+
+  <rect x="430" y="144" width="212" height="104" rx="12" class="box"/>
+  <text x="452" y="174" class="bt">模板展开</text>
+  <text x="452" y="198" class="bs">templates/index.json · 15 条</text>
+  <text x="452" y="218" class="bs">自动带上 expected_all / count</text>
+  <text x="452" y="238" class="bs">缺占位值 → 报错</text>
+
+  <rect x="686" y="144" width="212" height="104" rx="12" class="box"/>
+  <text x="708" y="174" class="bt">凭据护栏</text>
+  <text x="708" y="198" class="bs">密码 / 密钥 / API key / token</text>
+  <text x="708" y="218" class="bs">多路信号 + 动作语境判定</text>
+  <text x="708" y="238" class="bs">双向回归 10 拒 + 6 放行</text>
+
+  <rect x="942" y="144" width="212" height="104" rx="12" class="box"/>
+  <text x="964" y="174" class="bt">云端闸门</text>
+  <text x="964" y="198" class="bs">cloud=true 默认拒绝</text>
+  <text x="964" y="218" class="bs">需 allow_cloud: true</text>
+  <text x="964" y="238" class="bs">否则永远 --local</text>
+
+  <rect x="60" y="300" width="300" height="104" rx="12" class="box"/>
+  <text x="82" y="330" class="bt">焦点预置 + 遮挡检测</text>
+  <text x="82" y="354" class="bs">激活目标 App 并校验真的在前台</text>
+  <text x="82" y="374" class="bs">检测覆盖窗口 / 浮层,只报警告</text>
+  <text x="82" y="394" class="bs">激活失败 → 拒绝开跑</text>
+
+  <rect x="430" y="300" width="212" height="104" rx="12" class="box"/>
+  <text x="452" y="330" class="bt">单任务锁</text>
+  <text x="452" y="354" class="bs">进程内锁 + ~/.mano/task.lock</text>
+  <text x="452" y="374" class="bs">跨进程 flock:两个 agent</text>
+  <text x="452" y="394" class="bs">也不能同时抢鼠标</text>
+
+  <path d="M 360 196 L 430 196" class="flow"/>
+  <path d="M 642 196 L 686 196" class="flow"/>
+  <path d="M 898 196 L 942 196" class="flow"/>
+  <path d="M 1048 248 L 1048 286 L 210 286 L 210 300" class="flow"/>
+  <path d="M 360 352 L 430 352" class="flow"/>
+
+  <!-- refusal lane -->
+  <rect x="1198" y="144" width="152" height="318" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="1218" y="180" class="redT">拒绝并说明原因</text>
+  <text x="1218" y="202" class="bs" fill="#b91c1c">refuse with a</text>
+  <text x="1218" y="220" class="bs" fill="#b91c1c">clear reason</text>
+  <text x="1218" y="300" class="bs" fill="#b91c1c">绝不半途而废</text>
+  <text x="1218" y="318" class="bs" fill="#b91c1c">绝不碰鼠标</text>
+  <text x="1218" y="336" class="bs" fill="#b91c1c">绝不留下半成品</text>
+
+  <path d="M 536 248 L 536 262 L 1190 262" class="refuse"/>
+  <text x="548" y="256" class="lblR">缺占位值</text>
+  <path d="M 792 248 L 792 262" class="refuse"/>
+  <text x="804" y="256" class="lblR">凭据任务</text>
+  <path d="M 1154 230 L 1176 230 L 1176 350 L 1190 350" class="refuse"/>
+  <text x="1060" y="346" class="lblR">云端未授权</text>
+  <path d="M 210 404 L 210 432 L 1190 432" class="refuse"/>
+  <text x="222" y="426" class="lblR">抢焦点 / 激活失败</text>
+  <path d="M 536 404 L 536 432" class="refuse"/>
+  <text x="548" y="426" class="lblR">设备忙</text>
+
+  <!-- ===== execution loop ===== -->
+  <text x="60" y="466" class="stage">③ 执行循环 / ACTION LOOP — 守护进程内,模型常驻</text>
+  <rect x="60" y="482" width="1288" height="188" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <rect x="92" y="516" width="200" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="114" y="546" class="bt">截图</text>
+  <text x="114" y="568" class="bs">1280×720 · 只截主显示器</text>
+  <text x="114" y="586" class="bs">当前窗口</text>
+
+  <rect x="342" y="516" width="228" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="364" y="546" class="bt">重新激活目标 App</text>
+  <text x="364" y="568" class="bs">每步截图前 · 防共享桌面抢焦点</text>
+  <text x="364" y="586" class="bs">(失败则拒绝)</text>
+
+  <rect x="620" y="516" width="228" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="642" y="546" class="bt">模型推理</text>
+  <text x="642" y="568" class="bs">Mano-CUA-4B · MLX 8bit</text>
+  <text x="642" y="586" class="bs">91.7 tok/s · 思考 + 动作</text>
+
+  <rect x="898" y="516" width="228" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="920" y="546" class="bt">执行动作</text>
+  <text x="920" y="568" class="bs">点击 / 输入 / 快捷键 / 滚动</text>
+  <text x="920" y="586" class="bs">坐标 0–1000 归一化</text>
+
+  <rect x="1176" y="516" width="140" height="76" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="1194" y="546" class="bt">终止?</text>
+  <text x="1194" y="568" class="bs">完成 / 超步数</text>
+  <text x="1194" y="586" class="bs">/ 超时 / 被 stop</text>
+
+  <path d="M 292 554 L 342 554" class="flow"/>
+  <path d="M 570 554 L 620 554" class="flow"/>
+  <path d="M 848 554 L 898 554" class="flow"/>
+  <path d="M 1126 554 L 1176 554" class="flow"/>
+  <path d="M 1246 592 L 1246 626 L 192 626 L 192 592" class="flow"/>
+  <text x="640" y="644" class="lbl">未完成 → 继续下一步(步数上限 30,上限 100)</text>
+
+  <!-- ===== verify & archive ===== -->
+  <text x="60" y="716" class="stage">④ 自证与归档 / VERIFY &amp; ARCHIVE</text>
+
+  <rect x="60" y="732" width="250" height="82" rx="12" class="box"/>
+  <text x="82" y="760" class="bt">终态截图</text>
+  <text x="82" y="782" class="bs">成功与失败都留证</text>
+  <text x="82" y="802" class="bs">evidence_screenshot</text>
+
+  <rect x="360" y="732" width="330" height="82" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="382" y="760" class="greenT">本地 OCR 断言</text>
+  <text x="382" y="782" class="bs">expected_result / _all / _count</text>
+  <text x="382" y="802" class="bs">verdict = pass · fail · uncertain</text>
+
+  <rect x="740" y="732" width="250" height="82" rx="12" class="box"/>
+  <text x="762" y="760" class="bt">归档</text>
+  <text x="762" y="782" class="bs">logs/&lt;日期&gt;/ log+png+json</text>
+  <text x="762" y="802" class="bs">保留 14 天</text>
+
+  <rect x="1040" y="732" width="308" height="82" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="1.6"/>
+  <text x="1062" y="760" class="greenT">返回</text>
+  <text x="1062" y="782" class="bs">success=false(校验不通过)/ 证据 / 步级诊断</text>
+  <text x="1062" y="802" class="bs">—「跑完了」不等于「做对了」</text>
+
+  <path d="M 210 670 L 210 732" class="ok"/>
+  <path d="M 310 773 L 360 773" class="ok"/>
+  <path d="M 690 773 L 740 773" class="ok"/>
+  <path d="M 990 773 L 1040 773" class="ok"/>
+</svg>

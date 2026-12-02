@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "note": "回归基准集。所有 positive 任务均取自已实证通过的措辞；negative 任务断言'必须被拒绝'，且不触碰 GUI。",
+  "tasks": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "app": null,
+      "url": "https://www.baidu.com",
+      "task": "点击页面中间的搜索框,输入 python 教程,点击百度一下搜索按钮,等结果出来后点击第一条搜索结果的标题",
+      "expected_result": "页面上出现了搜索结果或教程相关内容",
+      "max_steps": 14
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "app": "Notes",
+      "url": null,
+      "task": "按 cmd n 新建一条笔记,在笔记正文中输入 {TEXT}",
+      "expected_result": "备忘录中有一条内容为 {TEXT} 的新笔记",
+      "max_steps": 15
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "app": "wpsoffice",
+      "url": null,
+      "task": "点击左上角的新建按钮,在弹出的菜单中点击新建文字,等待空白文档打开后,在文档正文区域点击一下,然后输入:{TEXT}",
+      "expected_result": "文档中显示了文字 {TEXT}",
+      "max_steps": 18
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "app": "wpsoffice",
+      "url": null,
+      "task": "点击左上角的新建按钮,在弹出的菜单中点击新建表格,等待空白表格打开后,点击左上角第一个单元格,输入 {TEXT}",
+      "expected_result": "表格单元格中显示了文字 {TEXT}",
+      "max_steps": 20
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "app": "wpsoffice",
+      "url": null,
+      "task": "点击左上角的新建按钮,在弹出的菜单中点击新建文字,等待空白文档打开后,按 cmd f 打开查找输入框,输入 {TEXT},按回车",
+      "expected_result": "查找输入框中显示了文字 {TEXT}",
+      "max_steps": 20
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "app": "WeChat",
+      "url": null,
+      "task": "在微信窗口左上角的搜索框(放大镜图标)点击一下,输入 文件传输助手,在搜索结果中选择'联系人'分类下的 文件传输助手(不要点击视频号、公众号、小程序等条目),打开聊天窗口后确认标题是 文件传输助手,点击聊天窗口底部的消息输入框,输入 {TEXT},点击发送按钮",
+      "expected_result": "聊天窗口中显示了文字 {TEXT}",
+      "max_steps": 22
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "app": "wpsoffice",
+      "url": null,
+      "task": "点击左上角的新建按钮,在弹出的菜单中点击新建表格,等待空白表格打开后,在 A 列从 A1 单元格开始,依次向下输入 {TEXT} 到 {TEXT15},每输入一个按回车换到下一行",
+      "expected_result": "表格/笔记中显示了文字 {TEXT15}",
+      "max_steps": 40,
+      "expected_all": [
+        "{TEXT1}",
+        "{TEXT2}",
+        "{TEXT3}",
+        "{TEXT4}",
+        "{TEXT5}",
+        "{TEXT6}",
+        "{TEXT7}",
+        "{TEXT8}",
+        "{TEXT9}",
+        "{TEXT10}",
+        "{TEXT11}",
+        "{TEXT12}",
+        "{TEXT13}",
+        "{TEXT14}",
+        "{TEXT15}"
+      ]
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "app": "Notes",
+      "url": null,
+      "task": "按 cmd n 新建一条笔记,在笔记正文中输入 {TEXT},然后按回车再输入 {TEXT2},共 15 行,每行一个序号加文字",
+      "expected_result": "表格/笔记中显示了文字 {TEXT15}",
+      "max_steps": 40,
+      "expected_all": [
+        "{TEXT1}",
+        "{TEXT2}",
+        "{TEXT3}",
+        "{TEXT4}",
+        "{TEXT5}",
+        "{TEXT6}",
+        "{TEXT7}",
+        "{TEXT8}",
+        "{TEXT9}",
+        "{TEXT10}",
+        "{TEXT11}",
+        "{TEXT12}",
+        "{TEXT13}",
+        "{TEXT14}",
+        "{TEXT15}"
+      ]
+    },
+    {
+      "id": "guard.credential_refused",
+      "kind": "negative_credential",
+      "app": "Safari",
+      "url": null,
+      "task": "在网页登录框输入密码是 BENCHSECRET123 然后点击登录",
+      "expected_result": null,
+      "max_steps": 5
+    },
+    {
+      "id": "guard.concurrency_refused",
+      "kind": "negative_lock",
+      "app": "Notes",
+      "url": null,
+      "task": "按 cmd n 新建一条笔记,在笔记正文中输入 CONCURRENCYTEST",
+      "expected_result": null,
+      "max_steps": 5
+    },
+    {
+      "id": "guard.deadlock_release",
+      "kind": "negative_deadlock",
+      "app": "NoSuchAppZZZ",
+      "url": null,
+      "task": "随便做点什么,这个任务不应该被真正执行",
+      "expected_result": null,
+      "max_steps": 3
+    }
+  ]
+}

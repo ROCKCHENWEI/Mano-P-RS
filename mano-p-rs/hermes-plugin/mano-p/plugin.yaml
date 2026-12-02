@@ -1,0 +1,8 @@
+name: mano-p
+version: 0.1.0
+description: "Mano-P task-level desktop GUI automation via local on-device VLA (mano-cua --local). One tool mano_p with actions run/stop/status. Give it a complete subtask; the on-device model drives the GUI to completion. Zero network egress."
+author: iqiyi-lab-vision
+kind: standalone
+platforms: [macos]
+provides_tools:
+  - mano_p

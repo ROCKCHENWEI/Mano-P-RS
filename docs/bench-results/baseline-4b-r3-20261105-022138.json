@@ -1,0 +1,154 @@
+{
+  "tag": "baseline-4b-r3",
+  "summary": {
+    "positive_total": 8,
+    "positive_passed": 1,
+    "pass_rate": 0.125,
+    "avg_wall": 160.1,
+    "avg_steps": 19.2,
+    "negative_total": 0,
+    "negative_refused": 0,
+    "guardrails_intact": null
+  },
+  "rows": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 14,
+      "wall": 110.4,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 13,
+        "last_action": "left_click(494, 704)",
+        "last_reasoning_tail": "我看到底部出现 \"Google Chrome\" 提示，说明 Chrome 图标可用。让我点击 Dock 栏中的 Chrome 图标来切换到浏览器。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020208-python.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020208-python.log"
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 15,
+      "wall": 122.2,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 14,
+        "last_action": "left_click(390, 233)",
+        "last_reasoning_tail": "我在标题字段中输入了“benchcase01”，对话框仍然显示“新建文件”，并提供“取消”（Cancel）和“好”（OK）按钮。我需要点击“好”（OK）来确认创建这条笔记。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020410-cmd-n-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020410-cmd-n-benchcase01.log"
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 18,
+      "wall": 145.2,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 17,
+        "last_action": "key(\"esc\")",
+        "last_reasoning_tail": "我看到出现了一个右键菜单，选项包括“1 选中”、“2 显示所有窗口”、“3 切换”、“4 退出”。这不是我需要的。让我先关闭这个菜单，再试其他方法。我先按 Escape，然后尝试使用键盘快捷键切换到 TextEdit。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020635-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020635-benchcase01.log"
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 20,
+      "wall": 174.2,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 19,
+        "last_action": "left_click(354, 27)",
+        "last_reasoning_tail": "我注意到在顶部工具栏中，\"表格\"图标（在\"新建\"按钮旁边）似乎是灰色的，而\"文档\"图标是高亮显示的（蓝色）。这可能意味着当前选中的是\"文档\"模式，而不是\"表格\"模式。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020929-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-020929-benchcase01.log"
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 20,
+      "wall": 157.1,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 19,
+        "last_action": "left_click(52, 15)",
+        "last_reasoning_tail": "看起来\"新建文稿\"菜单项点击后没有打开新文档。让我尝试使用其他方式来新建文稿。让我尝试使用菜单栏中的\"文件\"菜单："
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-021206-cmd-f-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-021206-cmd-f-benchcase01.log"
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 22,
+      "wall": 195.5,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 21,
+        "last_action": "scroll(344, 400)",
+        "last_reasoning_tail": "聊天窗口仍然显示，但输入框不可见。聊天区域右侧显示文件列表。看这个窗口，似乎“文件传输助手”的聊天视图占满屏幕了，但底部的输入区域可能被聊天窗口内部内容（文件列表）占据了。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-021522-benchcase01.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-021522-benchcase01.log"
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 40,
+      "wall": 329.6,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 39,
+        "last_action": "left_click(148, 74)",
+        "last_reasoning_tail": "\"benchcase02\" 已成功输入到 A2 单元格！我可以看到 A1 显示 \"benchcase01\"，A2 显示 \"benchcase02\"（黄色高亮）。现在我需要点击 A3 单元格并输入 \"benchcase03\"。让我点击 A3："
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-022051-A-A1-benchcase01-benchcase15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-022051-A-A1-benchcase01-benchcase15.log"
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "ok": true,
+      "verdict": "pass",
+      "exit_code": 0,
+      "steps": 5,
+      "wall": 46.7,
+      "error": "",
+      "diagnosis": {},
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-022138-cmd-n-benchcase01-benchcase02-15.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-022138-cmd-n-benchcase01-benchcase02-15.log"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="PingFang SC, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfcfe"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <style>
+      .h1 { font-size: 30px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 15px; fill: #64748b; }
+      .layer { font-size: 13px; font-weight: 700; fill: #64748b; letter-spacing: 1.6px; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .bt { font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .bs { font-size: 12.5px; fill: #64748b; }
+      .chip { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .ct { font-size: 13px; fill: #334155; }
+      .accent { fill: #2563eb; }
+      .accentT { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .green { fill: #059669; }
+      .greenT { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .amber { fill: #b45309; }
+      .amberT { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .flow { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .flowAmber { stroke: #d97706; stroke-width: 1.8; fill: none; marker-end: url(#arrowAmber); }
+      .lbl { font-size: 12px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#bg)"/>
+  <text x="60" y="56" class="h1">Mano-P-RS · 本地 GUI 代理栈</text>
+  <text x="60" y="84" class="sub">Local-first GUI agent stack · 推理在本机完成,截图零外发 (inference on-device, zero screenshot egress)</text>
+
+  <!-- L1 frontends -->
+  <text x="60" y="132" class="layer">① 前端 / FRONTENDS</text>
+  <rect x="60" y="148" width="250" height="72" rx="12" class="box"/>
+  <text x="80" y="178" class="bt">Claude Code 技能</text>
+  <text x="80" y="200" class="bs">~/.claude/skills/mano-cua</text>
+  <rect x="330" y="148" width="250" height="72" rx="12" class="box"/>
+  <text x="350" y="178" class="bt">Hermes 插件</text>
+  <text x="350" y="200" class="bs">~/.hermes/plugins/mano-p</text>
+  <rect x="600" y="148" width="250" height="72" rx="12" class="box"/>
+  <text x="620" y="178" class="bt">MCP 服务器</text>
+  <text x="620" y="200" class="bs">任意 MCP 客户端 / stdio</text>
+
+  <path d="M 185 220 L 185 258" class="flow"/>
+  <path d="M 455 220 L 455 258" class="flow"/>
+  <path d="M 725 220 L 725 258" class="flow"/>
+  <path d="M 185 258 L 725 258" stroke="#64748b" stroke-width="1.8" fill="none"/>
+  <path d="M 455 258 L 455 312" class="flow"/>
+  <text x="60" y="248" class="lbl">同一 CLI · 同一模型 · 同一把锁 / one CLI, one model, one lock</text>
+
+  <!-- L2 orchestrator -->
+  <text x="60" y="296" class="layer">② 编排 / ORCHESTRATOR — 插件 tools.py</text>
+  <rect x="60" y="312" width="790" height="110" rx="14" class="box"/>
+  <rect x="84" y="334" width="146" height="34" rx="8" class="chip"/>
+  <text x="98" y="356" class="ct">模板展开 15 条</text>
+  <rect x="242" y="334" width="146" height="34" rx="8" class="chip"/>
+  <text x="256" y="356" class="ct">凭据护栏</text>
+  <rect x="400" y="334" width="146" height="34" rx="8" class="chip"/>
+  <text x="414" y="356" class="ct">焦点预置</text>
+  <rect x="558" y="334" width="146" height="34" rx="8" class="chip"/>
+  <text x="572" y="356" class="ct">遮挡检测</text>
+  <rect x="716" y="334" width="110" height="34" rx="8" class="chip"/>
+  <text x="730" y="356" class="ct">单任务锁</text>
+  <text x="84" y="398" class="bs">护栏先于执行:命中即拒绝,绝不代输密码 / guardrails run before anything touches the mouse</text>
+
+  <!-- L3 execution -->
+  <text x="60" y="462" class="layer">③ 执行 / EXECUTION</text>
+  <rect x="60" y="478" width="380" height="106" rx="14" class="box"/>
+  <text x="84" y="508" class="bt">常驻守护进程(推荐)</text>
+  <text x="84" y="532" class="bs">模型常驻内存 · 每步截图前重新激活目标 App</text>
+  <text x="84" y="554" class="bs">省 ~12s / 任务 · supervisor 异常自动重启</text>
+  <rect x="470" y="478" width="380" height="106" rx="14" class="box"/>
+  <text x="494" y="508" class="bt">CLI 回退</text>
+  <text x="494" y="532" class="bs">mano-cua run … --local(永远本地)</text>
+  <text x="494" y="554" class="bs">守护进程不可用时自动接管 · 跨进程 flock 互斥</text>
+  <path d="M 250 422 L 250 450 L 250 478" class="flow"/>
+  <path d="M 455 450 L 660 450 L 660 478" class="flowAmber"/>
+  <text x="470" y="443" class="lbl">守护进程不可用则回退</text>
+
+  <!-- L4 inference -->
+  <text x="60" y="624" class="layer">④ 推理 / INFERENCE — 100% 本机</text>
+  <rect x="60" y="640" width="790" height="96" rx="14" class="accent"/>
+  <text x="84" y="676" class="accentT">Mano-CUA-4B-Thinking-1.1-MLX-8bit</text>
+  <text x="84" y="702" fill="#dbeafe" font-size="13">4B GUI-VLA · MLX 8bit · 4.8 GB · 91.7 tok/s · mlx-vlm 0.7.6 + Cider 底座</text>
+  <text x="84" y="722" fill="#dbeafe" font-size="13">0–1000 归一化坐标 · &lt;|box_start|&gt;(x,y)&lt;|box_end|&gt; · &lt;think&gt;/&lt;action_desp&gt;/&lt;action&gt;</text>
+  <path d="M 250 584 L 250 640" class="flow"/>
+
+  <!-- L5 desktop -->
+  <text x="60" y="776" class="layer">⑤ 桌面 / DESKTOP</text>
+  <g class="chip">
+    <rect x="60" y="792" width="140" height="44" rx="10"/><text x="92" y="820" font-size="14" fill="#334155">备忘录</text>
+    <rect x="212" y="792" width="140" height="44" rx="10"/><text x="232" y="820" font-size="14" fill="#334155">WPS Office</text>
+    <rect x="364" y="792" width="140" height="44" rx="10"/><text x="406" y="820" font-size="14" fill="#334155">微信</text>
+    <rect x="516" y="792" width="140" height="44" rx="10"/><text x="556" y="820" font-size="14" fill="#334155">浏览器</text>
+    <rect x="668" y="792" width="140" height="44" rx="10"/><text x="712" y="820" font-size="14" fill="#334155">访达</text>
+  </g>
+  <path d="M 250 736 L 250 792" class="flow"/>
+  <text x="60" y="862" class="lbl">无 API / 无 CLI 的应用同样能驱动 / drives apps that have neither an API nor a CLI</text>
+
+  <!-- right side channel -->
+  <rect x="900" y="148" width="440" height="688" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="930" y="182" class="layer" fill="#059669">⑥ 校验与取证 / VERIFY &amp; EVIDENCE</text>
+
+  <rect x="930" y="206" width="380" height="58" rx="10" class="green"/>
+  <text x="950" y="232" class="greenT">终态截图</text>
+  <text x="950" y="252" fill="#d1fae5" font-size="12.5">任务结束抓屏,成功与失败都留证</text>
+  <path d="M 1120 264 L 1120 292" class="flow"/>
+
+  <rect x="930" y="292" width="380" height="58" rx="10" class="green"/>
+  <text x="950" y="318" class="greenT">本地 OCR 校验</text>
+  <text x="950" y="338" fill="#d1fae5" font-size="12.5">tesseract chi_sim+eng · 2× 放大 + 反色副本</text>
+  <path d="M 1120 350 L 1120 378" class="flow"/>
+
+  <rect x="930" y="378" width="380" height="132" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="950" y="404" class="ct" font-weight="700" fill="#065f46">三种断言 / three assertions</text>
+  <text x="950" y="428" class="ct" fill="#047857">expected_result — 关键短语在场</text>
+  <text x="950" y="450" class="ct" fill="#047857">expected_all — 全部值都在(抓"只填 13/15")</text>
+  <text x="950" y="472" class="ct" fill="#047857">expected_count — 某短语 ≥ N 次(抓"填一半")</text>
+  <text x="950" y="494" class="ct" fill="#047857">序列校验只用严格包含,防"05"被"06"冒充</text>
+  <path d="M 1120 510 L 1120 538" class="flow"/>
+
+  <rect x="930" y="538" width="380" height="58" rx="10" class="amber"/>
+  <text x="950" y="564" class="amberT">归档 / archive</text>
+  <text x="950" y="584" fill="#fef3c7" font-size="12.5">logs/&lt;日期&gt;/ log + png + json · 保留 14 天</text>
+  <path d="M 1120 596 L 1120 624" class="flow"/>
+
+  <rect x="930" y="624" width="380" height="78" rx="10" class="box"/>
+  <text x="950" y="650" class="bt">返回给调用方</text>
+  <text x="950" y="672" class="bs">success / verdict / evidence_screenshot / diagnosis</text>
+  <text x="950" y="692" class="bs">失败时给出卡在第几步、最后一个动作</text>
+
+  <rect x="930" y="726" width="380" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="950" y="752" class="ct" font-weight="700" fill="#991b1b">云端通道默认关闭</text>
+  <text x="950" y="774" class="ct" fill="#b91c1c">cloud=true 需运维显式开启 allow_cloud</text>
+  <text x="950" y="796" class="ct" fill="#b91c1c">否则:每帧截图都留在本机</text>
+</svg>

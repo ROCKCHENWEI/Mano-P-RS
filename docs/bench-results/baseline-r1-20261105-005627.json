@@ -1,0 +1,124 @@
+{
+  "tag": "baseline-r1",
+  "summary": {
+    "positive_total": 8,
+    "positive_passed": 0,
+    "pass_rate": 0.0,
+    "avg_wall": 59.9,
+    "avg_steps": 14,
+    "negative_total": 0,
+    "negative_refused": 0,
+    "guardrails_intact": null
+  },
+  "rows": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 14,
+      "wall": 112.8,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 13,
+        "last_action": "left_click(633, 239)",
+        "last_reasoning_tail": "现在可以看到百度页面已经加载完成，搜索框是空的。我需要："
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-005620-python.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-005620-python.log"
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 7.0,
+      "error": "Could not bring 'Notes' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing to st",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 0.0,
+      "error": "A mano_p task is already running on this device. Call action='stop' first, then retry.",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 0.0,
+      "error": "A mano_p task is already running on this device. Call action='stop' first, then retry.",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 0.0,
+      "error": "A mano_p task is already running on this device. Call action='stop' first, then retry.",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 0.0,
+      "error": "A mano_p task is already running on this device. Call action='stop' first, then retry.",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 0.0,
+      "error": "A mano_p task is already running on this device. Call action='stop' first, then retry.",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 0.0,
+      "error": "A mano_p task is already running on this device. Call action='stop' first, then retry.",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    }
+  ]
+}

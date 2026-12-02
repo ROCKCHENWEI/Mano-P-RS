@@ -1,0 +1,124 @@
+{
+  "tag": "baseline-4b-r1",
+  "summary": {
+    "positive_total": 8,
+    "positive_passed": 0,
+    "pass_rate": 0.0,
+    "avg_wall": 17.6,
+    "avg_steps": 14,
+    "negative_total": 0,
+    "negative_refused": 0,
+    "guardrails_intact": null
+  },
+  "rows": [
+    {
+      "id": "browser.baidu.search_first_result",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": 1,
+      "steps": 14,
+      "wall": 88.8,
+      "error": "",
+      "diagnosis": {
+        "max_steps_reached": true,
+        "last_step": 13,
+        "last_action": "left_click(633, 236)",
+        "last_reasoning_tail": "现在我可以看到百度搜索页面已经加载了！页面中央有百度的搜索框，里面显示占位符文字\"广州查找35个重点企业位置\"，右侧有\"百度一下\"按钮。"
+      },
+      "evidence": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-012631-python.png",
+      "log_file": "~/Documents/Coding/mano-P/logs/2026-11-05/20261105-012631-python.log"
+    },
+    {
+      "id": "notes.new_note.cmd_n",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 7.0,
+      "error": "Could not bring 'Notes' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing to st",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.new_doc.type",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 9.8,
+      "error": "Could not bring 'wpsoffice' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing t",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.new_sheet.type_cell",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 6.9,
+      "error": "Could not bring 'wpsoffice' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing t",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.find.cmd_f",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 7.0,
+      "error": "Could not bring 'wpsoffice' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing t",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wechat.send_to_file_transfer",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 7.1,
+      "error": "Could not bring 'WeChat' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing to s",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "wps.sheet.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 7.0,
+      "error": "Could not bring 'wpsoffice' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing t",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    },
+    {
+      "id": "notes.fill_series_15",
+      "kind": "positive",
+      "ok": false,
+      "verdict": null,
+      "exit_code": null,
+      "steps": null,
+      "wall": 7.0,
+      "error": "Could not bring 'Notes' to the foreground — another window (popup, VM, remote-desktop client) is stealing focus. Close or dismiss it, then retry. Refusing to st",
+      "diagnosis": {},
+      "evidence": null,
+      "log_file": null
+    }
+  ]
+}
