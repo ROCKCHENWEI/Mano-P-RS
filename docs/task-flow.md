@@ -4,7 +4,7 @@
 > the final screen; every refusal carries a reason. Fourteen refusal paths, one execution loop,
 > one archive.
 
-![任务流程](../docs/img/task-flow.png)
+![任务流程](img/task-flow.png)
 
 ---
 

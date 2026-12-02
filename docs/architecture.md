@@ -5,7 +5,7 @@
 > only touched after every guard passes**, and **no code path can move a frame off the device
 > unless an operator explicitly unlocked the cloud backend**.
 
-![架构图](../docs/img/architecture.png)
+![架构图](img/architecture.png)
 
 ---
 
